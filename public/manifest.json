@@ -1,0 +1,26 @@
+{
+  "name": "Tracker Pro",
+  "short_name": "Tracker Pro",
+  "description": "Приложение для продуктивности: привычки, цели и задачи",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#9C27B0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["productivity", "lifestyle"],
+  "lang": "ru",
+  "dir": "ltr"
+}

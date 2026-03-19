@@ -1,0 +1,114 @@
+// Tracker Pro - Prisma Schema
+// Управление привычками, целями, задачами и уведомлениями
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Пользователь
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  name          String?
+  password      String
+  avatar        String?
+  timezone      String        @default("Europe/Moscow")
+  notificationsEnabled Boolean @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  habits        Habit[]
+  goals         Goal[]
+  tasks         Task[]
+  notifications Notification[]
+  sessions      Session[]
+}
+
+// Сессия пользователя
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// Привычка
+model Habit {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  icon           String   @default("🎯")
+  reminderTime   String?  // Время напоминания HH:mm
+  reminderDays   String   @default("1,2,3,4,5,6,7") // Дни недели (1-7, через запятую)
+  completedDates String   @default("") // Даты выполнения (через запятую)
+  streak         Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  notifications Notification[]
+}
+
+// Цель
+model Goal {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  deadline     DateTime
+  reminderTime String?  // Время напоминания HH:mm
+  reminderDate String?  // За сколько дней напомнить
+  progress     Int      @default(0)
+  status       String   @default("active") // active, completed, overdue
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  notifications Notification[]
+}
+
+// Задача
+model Task {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  priority     String    @default("medium") // high, medium, low
+  dueDate      DateTime?
+  dueTime      String?   // Время выполнения HH:mm
+  reminderTime String?   // Время напоминания HH:mm
+  completed    Boolean   @default(false)
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  notifications Notification[]
+}
+
+// Уведомление
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // habit, goal, task
+  entityId    String?  // ID связанной сущности
+  title       String
+  message     String
+  scheduledAt DateTime // Когда отправить
+  sentAt      DateTime? // Когда отправлено
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  
+  habit       Habit?   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  goal       Goal?   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  task       Task?   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
