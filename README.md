@@ -2,6 +2,8 @@
 
 `Productivity Goals and Habits Tracker` is a mobile-first productivity app for tracking habits, goals, and daily tasks in one interface. The project is built on Next.js and already includes a polished Russian-language UI, PWA assets, Prisma schema, and API groundwork for a fuller server-backed version.
 
+> **Status: prototype** — a working frontend with backend scaffolding; the UI is functional, the API layer is not yet fully wired to it.
+
 ## What the app does
 
 - Tracks habits with icons, streak calculation, and per-day completion history
@@ -23,7 +25,8 @@ In other words: this repository already contains both a working frontend and the
 
 ## Tech stack
 
-- Next.js 16 + React 19
+- Next.js 16
+- React 19
 - TypeScript
 - Tailwind CSS 4
 - shadcn/ui + Radix UI
@@ -95,3 +98,106 @@ This repository is a good base for a serious productivity product because it alr
 - and backend scaffolding ready for integration.
 
 The next practical step would be connecting the frontend state to the existing Prisma-backed API routes.
+
+---
+
+# Productivity Goals and Habits Tracker
+
+`Productivity Goals and Habits Tracker` — мобильно-ориентированное приложение для отслеживания привычек, целей и ежедневных задач в одном интерфейсе. Проект построен на Next.js и уже включает отполированный русскоязычный UI, PWA-ассеты, схему Prisma и фундамент API для полноценной серверной версии.
+
+> **Статус: prototype** — рабочий фронтенд с заложенным бэкендом; интерфейс функционален, API-слой пока полностью не подключён.
+
+## Что умеет приложение
+
+- Отслеживание привычек: иконки, расчёт серий (streak), история выполнения по дням
+- Долгосрочные цели: дедлайны, прогресс, статусные метки
+- Отдельный список задач с приоритетами, сроками и состоянием выполнения
+- Компактный дашборд: дневная статистика, напоминания, мотивационные акценты
+- Онбординг-экраны логина и регистрации внутри приложения
+- PWA-метаданные, иконки и конфигурация standalone-сборки
+
+## Текущая архитектура
+
+Текущий UI уже можно использовать как MVP, но важно описать его точно:
+
+- Основной фронтенд хранит пользователя, привычки, цели и задачи в `localStorage`
+- Модели Prisma и API-роуты для пользователей, сессий, привычек, целей, задач и уведомлений присутствуют
+- Слой аутентификации и БД заложен, но главная страница пока не подключена к этим API-роутам
+
+Иначе говоря: репозиторий уже содержит и рабочий фронтенд, и фундамент бэкенда для следующей итерации.
+
+## Технологический стек
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui + Radix UI
+- Prisma + SQLite
+- Bun-lockfile включён, но локально можно разрабатывать и с npm
+
+## Локальный запуск
+
+1. Установите зависимости:
+
+```bash
+npm install
+```
+
+2. Создайте файл локального окружения:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Инициализируйте схему SQLite:
+
+```bash
+npx prisma db push
+```
+
+4. Запустите приложение:
+
+```bash
+npm run dev
+```
+
+Приложение будет доступно на `http://localhost:3000`.
+
+## Доступные скрипты
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run db:push
+npm run db:generate
+npm run db:migrate
+npm run db:reset
+```
+
+## Структура проекта
+
+- `src/app/page.tsx` — основной мобильный UI приложения
+- `src/app/api/*` — API-роуты: auth, привычки, цели, задачи, уведомления, профиль
+- `prisma/schema.prisma` — модели базы данных
+- `public/` — PWA-иконки, манифест и публичные ассеты
+- `.zscripts/` — локальные скрипты для установки, сборки и запуска
+- `Caddyfile` — конфиг reverse-proxy для серверного деплоя
+
+## Заметки по деплою
+
+- `next.config.ts` настроен на `output: "standalone"`
+- Продакшен-сборка копирует публичные ассеты и статику в standalone-вывод
+- `npm run start` ожидает standalone-сервер после сборки
+
+## Чем полезен этот репозиторий
+
+Это хорошая база для серьёзного продукта о продуктивности: здесь уже есть
+
+- готовый визуальный каркас,
+- доменная модель привычек/целей/задач,
+- PWA-упаковка,
+- и заготовка бэкенда для интеграции.
+
+Следующий практический шаг — подключить состояние фронтенда к существующим Prisma-backed API-роутам.
