@@ -201,3 +201,8 @@ npm run db:reset
 - и заготовка бэкенда для интеграции.
 
 Следующий практический шаг — подключить состояние фронтенда к существующим Prisma-backed API-роутам.
+
+## License / Лицензия
+
+Released under the MIT License. See [LICENSE](LICENSE).
+Проект распространяется по лицензии MIT. См. [LICENSE](LICENSE).
